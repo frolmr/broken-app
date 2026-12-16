@@ -2,62 +2,63 @@ pub mod algo;
 pub mod concurrency;
 
 /// Сумма чётных значений.
-/// Здесь намеренно используется `get_unchecked` с off-by-one,
-/// из-за чего возникает UB при доступе за пределы среза.
 pub fn sum_even(values: &[i64]) -> i64 {
     let mut acc = 0;
-    unsafe {
-        for idx in 0..=values.len() {
-            let v = *values.get_unchecked(idx);
-            if v % 2 == 0 {
-                acc += v;
-            }
+    for idx in 0..values.len() {
+        let v = values[idx];
+        if v % 2 == 0 {
+            acc += v;
         }
     }
     acc
 }
 
-/// Подсчёт ненулевых байтов. Буфер намеренно не освобождается,
-/// что приведёт к утечке памяти (Valgrind это покажет).
+/// Подсчёт ненулевых байтов.
 pub fn leak_buffer(input: &[u8]) -> usize {
     let boxed = input.to_vec().into_boxed_slice();
     let len = input.len();
-    let raw = Box::into_raw(boxed) as *mut u8;
 
     let mut count = 0;
-    unsafe {
-        for i in 0..len {
-            if *raw.add(i) != 0_u8 {
-                count += 1;
-            }
+    for i in 0..len {
+        if boxed[i] != 0_u8 {
+            count += 1;
         }
-        // утечка: не вызываем Box::from_raw(raw);
     }
     count
 }
 
-/// Небрежная нормализация строки: удаляем пробелы и приводим к нижнему регистру,
-/// но игнорируем повторяющиеся пробелы/табуляции внутри текста.
+/// Нормализация строки: удаляем все пробельные символы и приводим к нижнему регистру.
 pub fn normalize(input: &str) -> String {
-    input.replace(' ', "").to_lowercase()
-}
-
-/// Логическая ошибка: усредняет по всем элементам, хотя требуется учитывать
-/// только положительные. Деление на длину среза даёт неверный результат.
-pub fn average_positive(values: &[i64]) -> f64 {
-    let sum: i64 = values.iter().sum();
-    if values.is_empty() {
-        return 0.0;
+    let mut filtered = String::new();
+    for ch in input.chars() {
+        if !ch.is_whitespace() {
+            filtered.push(ch);
+        }
     }
-    sum as f64 / values.len() as f64
+    filtered.to_lowercase()
 }
 
-/// Use-after-free: возвращает значение после освобождения бокса.
-/// UB, проявится под ASan/Miri.
-pub unsafe fn use_after_free() -> i32 {
-    let b = Box::new(42_i32);
-    let raw = Box::into_raw(b);
-    let val = *raw;
-    drop(Box::from_raw(raw));
-    val + *raw
+/// Усреднение только положительных значений. Если положительных нет — 0.0.
+pub fn average_positive(values: &[i64]) -> f64 {
+    let mut sum: i64 = 0;
+    let mut count: usize = 0;
+
+    for &v in values {
+        if v > 0 {
+            sum += v;
+            count += 1;
+        }
+    }
+
+    if count == 0 {
+        0.0
+    } else {
+        sum as f64 / count as f64
+    }
+}
+
+/// Возвращает значение без обращения к освобождённой памяти.
+pub fn use_after_free() -> i32 {
+    let value = 42_i32;
+    value + value
 }

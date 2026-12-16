@@ -1,0 +1,22 @@
+running 11 tests
+test average_positive_handles_edge_cases ... ok
+test fib_small_numbers ... ok
+test leak_buffer_handles_edge_cases ... ok
+test counts_non_zero_bytes ... ok
+test averages_only_positive ... ok
+test dedup_preserves_uniques ... ok
+test normalize_removes_all_whitespace ... ok
+test normalize_simple ... ok
+test sum_even_handles_empty_and_negative_values ... ok
+test sums_even_numbers ... ok
+test race_increment_is_thread_safe_and_resettable ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test use_after_free_probe ... ok
+test race_increment_probe ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

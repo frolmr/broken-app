@@ -1,0 +1,148 @@
+
+running 1 test
+=================================================================
+==882306==ERROR: AddressSanitizer: heap-use-after-free on address 0x7ba3049e4010 at pc 0x55c00c9cc4c7 bp 0x7b83025fd8c0 sp 0x7b83025fd8b8
+READ of size 4 at 0x7ba3049e4010 thread T1
+    #0 0x55c00c9cc4c6 in broken_app::use_after_free /home/frol/develop/rust/yp/broken-app/src/lib.rs:62:11
+    #1 0x55c00c9c6e77 in probe::use_after_free_probe /home/frol/develop/rust/yp/broken-app/tests/probe.rs:3:26
+    #2 0x55c00c9c7502 in probe::use_after_free_probe::{closure#0} /home/frol/develop/rust/yp/broken-app/tests/probe.rs:2:26
+    #3 0x55c00c9c6ad5 in <probe::use_after_free_probe::{closure#0} as core::ops::function::FnOnce<()>>::call_once /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5
+    #4 0x55c00c9fd61d in <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5
+    #5 0x55c00c9d0d2d in test::__rust_begin_short_backtrace::<core::result::Result<(), alloc::string::String>, fn() -> core::result::Result<(), alloc::string::String>> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/lib.rs:703:18
+    #6 0x55c00ca9ba37 in <test::types::RunnableTest>::run /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/types.rs:147:40
+    #7 0x55c00c9de832 in test::run_test_in_process::{closure#0} /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/lib.rs:726:74
+    #8 0x55c00caa3ce2 in <core::panic::unwind_safe::AssertUnwindSafe<test::run_test_in_process::{closure#0}> as core::ops::function::FnOnce<()>>::call_once /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic/unwind_safe.rs:272:9
+    #9 0x55c00ca737c3 in std::panicking::catch_unwind::do_call::<core::panic::unwind_safe::AssertUnwindSafe<test::run_test_in_process::{closure#0}>, core::result::Result<(), alloc::string::String>> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panicking.rs:583:43
+    #10 0x55c00ca80a5a in __rust_try test.ae4760260aa8e04e-cgu.00
+    #11 0x55c00ca729ff in std::panicking::catch_unwind::<core::result::Result<(), alloc::string::String>, core::panic::unwind_safe::AssertUnwindSafe<test::run_test_in_process::{closure#0}>> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panicking.rs:551:19
+    #12 0x55c00ca387d3 in std::panic::catch_unwind::<core::panic::unwind_safe::AssertUnwindSafe<test::run_test_in_process::{closure#0}>, core::result::Result<(), alloc::string::String>> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panic.rs:359:14
+    #13 0x55c00c9e312e in test::run_test_in_process /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/lib.rs:726:27
+    #14 0x55c00c9e010c in test::run_test::{closure#0} /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/lib.rs:646:43
+    #15 0x55c00c9e0866 in test::run_test::{closure#1} /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/lib.rs:677:41
+    #16 0x55c00ca498a5 in std::sys::backtrace::__rust_begin_short_backtrace::<test::run_test::{closure#1}, ()> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:166:18
+    #17 0x55c00cb23aad in std::thread::lifecycle::spawn_unchecked::<test::run_test::{closure#1}, ()>::{closure#1}::{closure#0} /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/thread/lifecycle.rs:70:13
+    #18 0x55c00caa3b7e in <core::panic::unwind_safe::AssertUnwindSafe<std::thread::lifecycle::spawn_unchecked<test::run_test::{closure#1}, ()>::{closure#1}::{closure#0}> as core::ops::function::FnOnce<()>>::call_once /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic/unwind_safe.rs:272:9
+    #19 0x55c00ca73524 in std::panicking::catch_unwind::do_call::<core::panic::unwind_safe::AssertUnwindSafe<std::thread::lifecycle::spawn_unchecked<test::run_test::{closure#1}, ()>::{closure#1}::{closure#0}>, ()> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panicking.rs:583:43
+    #20 0x55c00ca80a5a in __rust_try test.ae4760260aa8e04e-cgu.00
+    #21 0x55c00ca72c76 in std::panicking::catch_unwind::<(), core::panic::unwind_safe::AssertUnwindSafe<std::thread::lifecycle::spawn_unchecked<test::run_test::{closure#1}, ()>::{closure#1}::{closure#0}>> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panicking.rs:551:19
+    #22 0x55c00ca38642 in std::panic::catch_unwind::<core::panic::unwind_safe::AssertUnwindSafe<std::thread::lifecycle::spawn_unchecked<test::run_test::{closure#1}, ()>::{closure#1}::{closure#0}>, ()> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panic.rs:359:14
+    #23 0x55c00cb22bcd in std::thread::lifecycle::spawn_unchecked::<test::run_test::{closure#1}, ()>::{closure#1} /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/thread/lifecycle.rs:68:26
+    #24 0x55c00c9fab96 in <std::thread::lifecycle::spawn_unchecked<test::run_test::{closure#1}, ()>::{closure#1} as core::ops::function::FnOnce<()>>::call_once::{shim:vtable#0} /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5
+    #25 0x55c00cc7a5da in <alloc::boxed::Box<dyn core::ops::function::FnOnce<(), Output = ()> + core::marker::Send> as core::ops::function::FnOnce<()>>::call_once /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2456:9
+    #26 0x55c00cc796f0 in <std::sys::thread::unix::Thread>::new::thread_start /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sys/thread/unix.rs:129:17
+    #27 0x55c00c995776 in asan_thread_start(void*) asan_interceptors.cpp
+    #28 0x7f8305698221 in start_thread /usr/src/debug/glibc/glibc/nptl/pthread_create.c:454:8
+    #29 0x7f8305720c6b in __GI___clone3 /usr/src/debug/glibc/glibc/misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+0x7ba3049e4010 is located 0 bytes inside of 4-byte region [0x7ba3049e4010,0x7ba3049e4014)
+freed by thread T1 here:
+    #0 0x55c00c997e66 in free (/home/frol/develop/rust/yp/broken-app/target/asan/x86_64-unknown-linux-gnu/debug/build/broken-app/cf61b8efeb6f451f/out/probe-cf61b8efeb6f451f+0x312e66) (BuildId: 0bdb5b3b4f28f045e037826ec6fd4245b3bccfb6)
+    #1 0x55c00cc780c6 in std::sys::alloc::unix::dealloc /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sys/alloc/unix.rs:65:14
+    #2 0x55c00c9cd5ad in <alloc::alloc::Global>::deallocate_impl_runtime /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/alloc.rs:353:22
+    #3 0x55c00c9cd2a4 in <alloc::alloc::Global>::deallocate_impl /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/alloc.rs:468:9
+    #4 0x55c00c9cb036 in core::ptr::drop_glue::<alloc::boxed::Box<i32>> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:853:1
+    #5 0x55c00c9cc43b in broken_app::use_after_free /home/frol/develop/rust/yp/broken-app/src/lib.rs:61:5
+    #6 0x55c00c9c7502 in probe::use_after_free_probe::{closure#0} /home/frol/develop/rust/yp/broken-app/tests/probe.rs:2:26
+    #7 0x55c00ca9ba37 in <test::types::RunnableTest>::run /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/types.rs:147:40
+    #8 0x55c00c9de832 in test::run_test_in_process::{closure#0} /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/lib.rs:726:74
+    #9 0x55c00caa3ce2 in <core::panic::unwind_safe::AssertUnwindSafe<test::run_test_in_process::{closure#0}> as core::ops::function::FnOnce<()>>::call_once /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic/unwind_safe.rs:272:9
+    #10 0x55c00ca737c3 in std::panicking::catch_unwind::do_call::<core::panic::unwind_safe::AssertUnwindSafe<test::run_test_in_process::{closure#0}>, core::result::Result<(), alloc::string::String>> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panicking.rs:583:43
+    #11 0x55c00ca80a5a in __rust_try test.ae4760260aa8e04e-cgu.00
+    #12 0x55c00ca387d3 in std::panic::catch_unwind::<core::panic::unwind_safe::AssertUnwindSafe<test::run_test_in_process::{closure#0}>, core::result::Result<(), alloc::string::String>> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panic.rs:359:14
+    #13 0x55c00c9e312e in test::run_test_in_process /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/lib.rs:726:27
+    #14 0x55c00c9e010c in test::run_test::{closure#0} /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/lib.rs:646:43
+    #15 0x55c00c9e0866 in test::run_test::{closure#1} /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/lib.rs:677:41
+    #16 0x55c00ca498a5 in std::sys::backtrace::__rust_begin_short_backtrace::<test::run_test::{closure#1}, ()> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:166:18
+    #17 0x55c00caa3b7e in <core::panic::unwind_safe::AssertUnwindSafe<std::thread::lifecycle::spawn_unchecked<test::run_test::{closure#1}, ()>::{closure#1}::{closure#0}> as core::ops::function::FnOnce<()>>::call_once /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic/unwind_safe.rs:272:9
+    #18 0x55c00ca73524 in std::panicking::catch_unwind::do_call::<core::panic::unwind_safe::AssertUnwindSafe<std::thread::lifecycle::spawn_unchecked<test::run_test::{closure#1}, ()>::{closure#1}::{closure#0}>, ()> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panicking.rs:583:43
+    #19 0x55c00ca80a5a in __rust_try test.ae4760260aa8e04e-cgu.00
+    #20 0x55c00ca38642 in std::panic::catch_unwind::<core::panic::unwind_safe::AssertUnwindSafe<std::thread::lifecycle::spawn_unchecked<test::run_test::{closure#1}, ()>::{closure#1}::{closure#0}>, ()> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panic.rs:359:14
+    #21 0x55c00cb22bcd in std::thread::lifecycle::spawn_unchecked::<test::run_test::{closure#1}, ()>::{closure#1} /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/thread/lifecycle.rs:68:26
+    #22 0x55c00c9fab96 in <std::thread::lifecycle::spawn_unchecked<test::run_test::{closure#1}, ()>::{closure#1} as core::ops::function::FnOnce<()>>::call_once::{shim:vtable#0} /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5
+    #23 0x55c00cc796f0 in <std::sys::thread::unix::Thread>::new::thread_start /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sys/thread/unix.rs:129:17
+    #24 0x55c00c995776 in asan_thread_start(void*) asan_interceptors.cpp
+
+previously allocated by thread T1 here:
+    #0 0x55c00c998434 in malloc (/home/frol/develop/rust/yp/broken-app/target/asan/x86_64-unknown-linux-gnu/debug/build/broken-app/cf61b8efeb6f451f/out/probe-cf61b8efeb6f451f+0x313434) (BuildId: 0bdb5b3b4f28f045e037826ec6fd4245b3bccfb6)
+    #1 0x55c00cc7805f in std::sys::alloc::unix::alloc /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sys/alloc/unix.rs:31:18
+    #2 0x55c00cd32cb7 in __rustc::__rdl_alloc /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/alloc.rs:491:13
+    #3 0x55c00c9cd3ca in <alloc::alloc::Global>::alloc_impl_runtime /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/alloc.rs:334:73
+    #4 0x55c00c9cd277 in <alloc::alloc::Global>::alloc_impl /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/alloc.rs:456:9
+    #5 0x55c00c9cc35a in new<i32> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:370:19
+    #6 0x55c00c9cc35a in broken_app::use_after_free /home/frol/develop/rust/yp/broken-app/src/lib.rs:58:13
+    #7 0x55c00c9c7502 in probe::use_after_free_probe::{closure#0} /home/frol/develop/rust/yp/broken-app/tests/probe.rs:2:26
+    #8 0x55c00ca9ba37 in <test::types::RunnableTest>::run /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/types.rs:147:40
+    #9 0x55c00c9de832 in test::run_test_in_process::{closure#0} /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/lib.rs:726:74
+    #10 0x55c00caa3ce2 in <core::panic::unwind_safe::AssertUnwindSafe<test::run_test_in_process::{closure#0}> as core::ops::function::FnOnce<()>>::call_once /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic/unwind_safe.rs:272:9
+    #11 0x55c00ca737c3 in std::panicking::catch_unwind::do_call::<core::panic::unwind_safe::AssertUnwindSafe<test::run_test_in_process::{closure#0}>, core::result::Result<(), alloc::string::String>> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panicking.rs:583:43
+    #12 0x55c00ca80a5a in __rust_try test.ae4760260aa8e04e-cgu.00
+    #13 0x55c00ca387d3 in std::panic::catch_unwind::<core::panic::unwind_safe::AssertUnwindSafe<test::run_test_in_process::{closure#0}>, core::result::Result<(), alloc::string::String>> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panic.rs:359:14
+    #14 0x55c00c9e312e in test::run_test_in_process /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/lib.rs:726:27
+    #15 0x55c00c9e010c in test::run_test::{closure#0} /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/lib.rs:646:43
+    #16 0x55c00c9e0866 in test::run_test::{closure#1} /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/lib.rs:677:41
+    #17 0x55c00ca498a5 in std::sys::backtrace::__rust_begin_short_backtrace::<test::run_test::{closure#1}, ()> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:166:18
+    #18 0x55c00caa3b7e in <core::panic::unwind_safe::AssertUnwindSafe<std::thread::lifecycle::spawn_unchecked<test::run_test::{closure#1}, ()>::{closure#1}::{closure#0}> as core::ops::function::FnOnce<()>>::call_once /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic/unwind_safe.rs:272:9
+    #19 0x55c00ca73524 in std::panicking::catch_unwind::do_call::<core::panic::unwind_safe::AssertUnwindSafe<std::thread::lifecycle::spawn_unchecked<test::run_test::{closure#1}, ()>::{closure#1}::{closure#0}>, ()> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panicking.rs:583:43
+    #20 0x55c00ca80a5a in __rust_try test.ae4760260aa8e04e-cgu.00
+    #21 0x55c00ca38642 in std::panic::catch_unwind::<core::panic::unwind_safe::AssertUnwindSafe<std::thread::lifecycle::spawn_unchecked<test::run_test::{closure#1}, ()>::{closure#1}::{closure#0}>, ()> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panic.rs:359:14
+    #22 0x55c00cb22bcd in std::thread::lifecycle::spawn_unchecked::<test::run_test::{closure#1}, ()>::{closure#1} /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/thread/lifecycle.rs:68:26
+    #23 0x55c00c9fab96 in <std::thread::lifecycle::spawn_unchecked<test::run_test::{closure#1}, ()>::{closure#1} as core::ops::function::FnOnce<()>>::call_once::{shim:vtable#0} /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5
+    #24 0x55c00cc796f0 in <std::sys::thread::unix::Thread>::new::thread_start /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sys/thread/unix.rs:129:17
+    #25 0x55c00c995776 in asan_thread_start(void*) asan_interceptors.cpp
+
+Thread T1 created by T0 here:
+    #0 0x55c00c97b1c1 in pthread_create (/home/frol/develop/rust/yp/broken-app/target/asan/x86_64-unknown-linux-gnu/debug/build/broken-app/cf61b8efeb6f451f/out/probe-cf61b8efeb6f451f+0x2f61c1) (BuildId: 0bdb5b3b4f28f045e037826ec6fd4245b3bccfb6)
+    #1 0x55c00cc70631 in <std::sys::thread::unix::Thread>::new /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sys/thread/unix.rs:108:19
+    #2 0x55c00cb14b8c in std::thread::lifecycle::spawn_unchecked::<test::run_test::{closure#1}, ()> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/thread/lifecycle.rs:116:26
+    #3 0x55c00ca5aabb in <std::thread::builder::Builder>::spawn_unchecked::<test::run_test::{closure#1}, ()> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/thread/builder.rs:261:32
+    #4 0x55c00ca5ad25 in <std::thread::builder::Builder>::spawn::<test::run_test::{closure#1}, ()> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/thread/builder.rs:191:23
+    #5 0x55c00c9e56bf in test::run_test /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/lib.rs:677:27
+    #6 0x55c00c9d3657 in test::run_tests::<test::console::run_tests_console::{closure#2}> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/lib.rs:439:21
+    #7 0x55c00ca14fde in test::console::run_tests_console /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/console.rs:332:5
+    #8 0x55c00c9e19b6 in test::test_main_inner /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/lib.rs:152:19
+    #9 0x55c00c9e291f in test::test_main_env_args /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test/src/lib.rs:179:5
+    #10 0x55c00c9c6c07 in probe::main /home/frol/develop/rust/yp/broken-app/tests/probe.rs
+    #11 0x55c00c9c698a in <fn() -> std::process::ExitCode as core::ops::function::FnOnce<()>>::call_once /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5
+    #12 0x55c00cbcd11d in std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panic.rs:359:14
+    #13 0x55c00cd189e7 in std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panicking.rs:583:43
+    #14 0x55c00cd2589a in __rust_try std.eb6331ce286158dc-cgu.13
+    #15 0x55c00cbcd09b in std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panic.rs:359:14
+    #16 0x55c00cbd64cf in std::rt::lang_start_internal /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/rt.rs:171:5
+    #17 0x55c00c9c684d in std::rt::lang_start::<std::process::ExitCode> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/rt.rs:205:5
+    #18 0x55c00c9c6f1d in main (/home/frol/develop/rust/yp/broken-app/target/asan/x86_64-unknown-linux-gnu/debug/build/broken-app/cf61b8efeb6f451f/out/probe-cf61b8efeb6f451f+0x341f1d) (BuildId: 0bdb5b3b4f28f045e037826ec6fd4245b3bccfb6)
+    #19 0x7f83056278b8 in __libc_start_main /usr/src/debug/glibc/glibc/csu/../csu/libc-start.c:372:3
+    #20 0x55c00c901174 in _start (/home/frol/develop/rust/yp/broken-app/target/asan/x86_64-unknown-linux-gnu/debug/build/broken-app/cf61b8efeb6f451f/out/probe-cf61b8efeb6f451f+0x27c174) (BuildId: 0bdb5b3b4f28f045e037826ec6fd4245b3bccfb6)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /home/frol/develop/rust/yp/broken-app/src/lib.rs:62:11 in broken_app::use_after_free
+Shadow bytes around the buggy address:
+  0x7ba3049e3d80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7ba3049e3e00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7ba3049e3e80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7ba3049e3f00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7ba3049e3f80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x7ba3049e4000: fa fa[fd]fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7ba3049e4080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7ba3049e4100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7ba3049e4180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7ba3049e4200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7ba3049e4280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==882306==ABORTING

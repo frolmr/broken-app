@@ -1,0 +1,41 @@
+
+running 1 test
+
+thread 'sums_even_numbers' (1001) panicked at src/lib.rs:11:29:
+unsafe precondition(s) violated: slice::get_unchecked requires that the index is within the slice
+
+This indicates a bug in the program. This Undefined Behavior check is optional, and cannot be relied on for safety.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: in Miri, you may have to set `MIRIFLAGS=-Zmiri-env-forward=RUST_BACKTRACE` for the environment variable to have an effect
+thread caused non-unwinding panic. aborting.
+error: abnormal termination: the program aborted execution
+   --> /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panicking.rs:843:9
+    |
+843 |         crate::process::abort();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^ abnormal termination occurred here
+    |
+    = note: this is on thread `sums_even_numbe`
+    = note: stack backtrace:
+            0: std::panicking::panic_with_hook
+                at /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panicking.rs:843:9: 843:32
+            1: std::panicking::panic_handler::{closure#0}
+                at /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panicking.rs:688:13: 693:14
+            2: std::sys::backtrace::__rust_end_short_backtrace::<{closure@std::panicking::panic_handler::{closure#0}}, !>
+                at /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:182:18: 182:21
+            3: std::panicking::panic_handler
+                at /home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panicking.rs:686:5: 702:7
+            4: broken_app::sum_even
+                at src/lib.rs:11:22: 11:47
+            5: sums_even_numbers
+                at tests/integration.rs:7:16: 7:31
+            6: sums_even_numbers::{closure#0}
+                at tests/integration.rs:4:23: 4:23
+
+note: some details are omitted, run with `MIRIFLAGS=-Zmiri-backtrace=full` for a verbose backtrace
+
+error: aborting due to 1 previous error
+
+error: test failed, to rerun pass `--test integration`
+
+Caused by:
+  process didn't exit successfully: `/home/frol/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/bin/cargo-miri runner /home/frol/develop/rust/yp/broken-app/target/miri/miri/x86_64-unknown-linux-gnu/debug/build/broken-app/11944f660f8dfa15/out/integration-11944f660f8dfa15 sums_even_numbers --exact --nocapture --quiet` (exit status: 1)
