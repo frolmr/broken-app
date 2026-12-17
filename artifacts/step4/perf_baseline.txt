@@ -1,0 +1,954 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 7  of event 'cpu_atom/cycles/P'
+# Event count (approx.): 6986638
+#
+# Children      Self  Command          Shared Object              Symbol                                                           
+# ........  ........  ...............  .........................  .................................................................
+#
+    75.14%     0.00%  baseline-7c7633  baseline-7c7633323f3f3832  [.] _start
+            |
+            ---_start
+               __libc_start_main
+               |          
+               |--60.34%--0x7f0843827780
+               |          main
+               |          std::rt::lang_start_internal
+               |          std::rt::lang_start::<()>::{closure#0}
+               |          std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+               |          baseline::main
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          |          
+               |           --40.71%--broken_app::algo::slow_fib
+               |                     broken_app::algo::slow_fib
+               |                     |          
+               |                      --17.38%--broken_app::algo::slow_fib
+               |                                broken_app::algo::slow_fib
+               |          
+                --14.80%--main
+
+    75.14%     0.00%  baseline-7c7633  libc.so.6                  [.] __libc_start_main
+            |
+            ---__libc_start_main
+               |          
+               |--60.34%--0x7f0843827780
+               |          main
+               |          std::rt::lang_start_internal
+               |          std::rt::lang_start::<()>::{closure#0}
+               |          std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+               |          baseline::main
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          broken_app::algo::slow_fib
+               |          |          
+               |           --40.71%--broken_app::algo::slow_fib
+               |                     broken_app::algo::slow_fib
+               |                     |          
+               |                      --17.38%--broken_app::algo::slow_fib
+               |                                broken_app::algo::slow_fib
+               |          
+                --14.80%--main
+
+    75.14%    14.80%  baseline-7c7633  baseline-7c7633323f3f3832  [.] main
+            |          
+            |--60.34%--main
+            |          std::rt::lang_start_internal
+            |          std::rt::lang_start::<()>::{closure#0}
+            |          std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+            |          baseline::main
+            |          broken_app::algo::slow_fib
+            |          broken_app::algo::slow_fib
+            |          broken_app::algo::slow_fib
+            |          broken_app::algo::slow_fib
+            |          broken_app::algo::slow_fib
+            |          broken_app::algo::slow_fib
+            |          broken_app::algo::slow_fib
+            |          broken_app::algo::slow_fib
+            |          broken_app::algo::slow_fib
+            |          broken_app::algo::slow_fib
+            |          broken_app::algo::slow_fib
+            |          broken_app::algo::slow_fib
+            |          broken_app::algo::slow_fib
+            |          broken_app::algo::slow_fib
+            |          broken_app::algo::slow_fib
+            |          broken_app::algo::slow_fib
+            |          |          
+            |           --40.71%--broken_app::algo::slow_fib
+            |                     broken_app::algo::slow_fib
+            |                     |          
+            |                      --17.38%--broken_app::algo::slow_fib
+            |                                broken_app::algo::slow_fib
+            |          
+             --14.80%--_start
+                       __libc_start_main
+                       main
+
+    60.34%    60.34%  baseline-7c7633  baseline-7c7633323f3f3832  [.] broken_app::algo::slow_fib
+            |
+            ---_start
+               __libc_start_main
+               0x7f0843827780
+               main
+               std::rt::lang_start_internal
+               std::rt::lang_start::<()>::{closure#0}
+               std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+               baseline::main
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               |          
+                --40.71%--broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          |          
+                           --17.38%--broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+
+    60.34%     0.00%  baseline-7c7633  libc.so.6                  [.] 0x00007f0843827780
+            |
+            ---0x7f0843827780
+               main
+               std::rt::lang_start_internal
+               std::rt::lang_start::<()>::{closure#0}
+               std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+               baseline::main
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               |          
+                --40.71%--broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          |          
+                           --17.38%--broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+
+    60.34%     0.00%  baseline-7c7633  baseline-7c7633323f3f3832  [.] std::rt::lang_start_internal
+            |
+            ---std::rt::lang_start_internal
+               std::rt::lang_start::<()>::{closure#0}
+               std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+               baseline::main
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               |          
+                --40.71%--broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          |          
+                           --17.38%--broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+
+    60.34%     0.00%  baseline-7c7633  baseline-7c7633323f3f3832  [.] std::rt::lang_start::<()>::{closure#0}
+            |
+            ---std::rt::lang_start::<()>::{closure#0}
+               std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+               baseline::main
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               |          
+                --40.71%--broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          |          
+                           --17.38%--broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+
+    60.34%     0.00%  baseline-7c7633  baseline-7c7633323f3f3832  [.] std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+            |
+            ---std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+               baseline::main
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               |          
+                --40.71%--broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          |          
+                           --17.38%--broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+
+    60.34%     0.00%  baseline-7c7633  baseline-7c7633323f3f3832  [.] baseline::main
+            |
+            ---baseline::main
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               |          
+                --40.71%--broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          |          
+                           --17.38%--broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+
+    24.86%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff8920012f
+            |
+            ---0xffffffff8920012f
+               0xffffffff8a7e2b1e
+               0xffffffff89a1053d
+               0xffffffff89a10207
+               0xffffffff89a0fcdb
+               |          
+               |--14.33%--0xffffffff89ab7d42
+               |          0xffffffff89a0e164
+               |          0xffffffff8956bb0f
+               |          |          
+               |          |--7.16%--0xffffffff89911f3b
+               |          |          0xffffffff898fcd11
+               |          |          0xffffffff89934019
+               |          |          0xffffffff8992f7a9
+               |          |          0xffffffff8a7f8b46
+               |          |          
+               |           --7.16%--0xffffffff89911ea0
+               |                     0xffffffff898ff452
+               |          
+                --10.53%--0xffffffff89ab8723
+                          0xffffffff894aedc6
+                          0xffffffff89f27734
+
+    24.86%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff8a7e2b1e
+            |
+            ---0xffffffff8a7e2b1e
+               0xffffffff89a1053d
+               0xffffffff89a10207
+               0xffffffff89a0fcdb
+               |          
+               |--14.33%--0xffffffff89ab7d42
+               |          0xffffffff89a0e164
+               |          0xffffffff8956bb0f
+               |          |          
+               |          |--7.16%--0xffffffff89911f3b
+               |          |          0xffffffff898fcd11
+               |          |          0xffffffff89934019
+               |          |          0xffffffff8992f7a9
+               |          |          0xffffffff8a7f8b46
+               |          |          
+               |           --7.16%--0xffffffff89911ea0
+               |                     0xffffffff898ff452
+               |          
+                --10.53%--0xffffffff89ab8723
+                          0xffffffff894aedc6
+                          0xffffffff89f27734
+
+    24.86%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff89a1053d
+            |
+            ---0xffffffff89a1053d
+               0xffffffff89a10207
+               0xffffffff89a0fcdb
+               |          
+               |--14.33%--0xffffffff89ab7d42
+               |          0xffffffff89a0e164
+               |          0xffffffff8956bb0f
+               |          |          
+               |          |--7.16%--0xffffffff89911f3b
+               |          |          0xffffffff898fcd11
+               |          |          0xffffffff89934019
+               |          |          0xffffffff8992f7a9
+               |          |          0xffffffff8a7f8b46
+               |          |          
+               |           --7.16%--0xffffffff89911ea0
+               |                     0xffffffff898ff452
+               |          
+                --10.53%--0xffffffff89ab8723
+                          0xffffffff894aedc6
+                          0xffffffff89f27734
+
+    24.86%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff89a10207
+            |
+            ---0xffffffff89a10207
+               0xffffffff89a0fcdb
+               |          
+               |--14.33%--0xffffffff89ab7d42
+               |          0xffffffff89a0e164
+               |          0xffffffff8956bb0f
+               |          |          
+               |          |--7.16%--0xffffffff89911f3b
+               |          |          0xffffffff898fcd11
+               |          |          0xffffffff89934019
+               |          |          0xffffffff8992f7a9
+               |          |          0xffffffff8a7f8b46
+               |          |          
+               |           --7.16%--0xffffffff89911ea0
+               |                     0xffffffff898ff452
+               |          
+                --10.53%--0xffffffff89ab8723
+                          0xffffffff894aedc6
+                          0xffffffff89f27734
+
+    24.86%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff89a0fcdb
+            |
+            ---0xffffffff89a0fcdb
+               |          
+               |--14.33%--0xffffffff89ab7d42
+               |          0xffffffff89a0e164
+               |          0xffffffff8956bb0f
+               |          |          
+               |          |--7.16%--0xffffffff89911f3b
+               |          |          0xffffffff898fcd11
+               |          |          0xffffffff89934019
+               |          |          0xffffffff8992f7a9
+               |          |          0xffffffff8a7f8b46
+               |          |          
+               |           --7.16%--0xffffffff89911ea0
+               |                     0xffffffff898ff452
+               |          
+                --10.53%--0xffffffff89ab8723
+                          0xffffffff894aedc6
+                          0xffffffff89f27734
+
+    14.33%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff89ab7d42
+            |
+            ---0xffffffff89ab7d42
+               0xffffffff89a0e164
+               0xffffffff8956bb0f
+               |          
+               |--7.16%--0xffffffff89911f3b
+               |          0xffffffff898fcd11
+               |          0xffffffff89934019
+               |          0xffffffff8992f7a9
+               |          0xffffffff8a7f8b46
+               |          
+                --7.16%--0xffffffff89911ea0
+                          0xffffffff898ff452
+
+    14.33%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff89a0e164
+            |
+            ---0xffffffff89a0e164
+               0xffffffff8956bb0f
+               |          
+               |--7.16%--0xffffffff89911f3b
+               |          0xffffffff898fcd11
+               |          0xffffffff89934019
+               |          0xffffffff8992f7a9
+               |          0xffffffff8a7f8b46
+               |          
+                --7.16%--0xffffffff89911ea0
+                          0xffffffff898ff452
+
+    14.33%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff8956bb0f
+            |
+            ---0xffffffff8956bb0f
+               |          
+               |--7.16%--0xffffffff89911f3b
+               |          0xffffffff898fcd11
+               |          0xffffffff89934019
+               |          0xffffffff8992f7a9
+               |          0xffffffff8a7f8b46
+               |          
+                --7.16%--0xffffffff89911ea0
+                          0xffffffff898ff452
+
+    10.53%    10.53%  baseline-7c7633  [kernel.kallsyms]          [k] 0xffffffff89f27730
+            |
+            ---0xffffffff8920012f
+               0xffffffff8a7e2b1e
+               0xffffffff89a1053d
+               0xffffffff89a10207
+               0xffffffff89a0fcdb
+               0xffffffff89ab8723
+               0xffffffff894aedc6
+               0xffffffff89f27734
+
+    10.53%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff89ab8723
+            |
+            ---0xffffffff89ab8723
+               0xffffffff894aedc6
+               0xffffffff89f27734
+
+    10.53%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff894aedc6
+            |
+            ---0xffffffff894aedc6
+               0xffffffff89f27734
+
+    10.53%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff89f27734
+            |
+            ---0xffffffff89f27734
+
+     7.16%     7.16%  baseline-7c7633  [kernel.kallsyms]          [k] 0xffffffff8a7f8b41
+            |
+            ---0xffffffff8920012f
+               0xffffffff8a7e2b1e
+               0xffffffff89a1053d
+               0xffffffff89a10207
+               0xffffffff89a0fcdb
+               0xffffffff89ab7d42
+               0xffffffff89a0e164
+               0xffffffff8956bb0f
+               0xffffffff89911f3b
+               0xffffffff898fcd11
+               0xffffffff89934019
+               0xffffffff8992f7a9
+               0xffffffff8a7f8b46
+
+     7.16%     7.16%  baseline-7c7633  [kernel.kallsyms]          [k] 0xffffffff898ff44e
+            |
+            ---0xffffffff8920012f
+               0xffffffff8a7e2b1e
+               0xffffffff89a1053d
+               0xffffffff89a10207
+               0xffffffff89a0fcdb
+               0xffffffff89ab7d42
+               0xffffffff89a0e164
+               0xffffffff8956bb0f
+               0xffffffff89911ea0
+               0xffffffff898ff452
+
+     7.16%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff89911f3b
+            |
+            ---0xffffffff89911f3b
+               0xffffffff898fcd11
+               0xffffffff89934019
+               0xffffffff8992f7a9
+               0xffffffff8a7f8b46
+
+     7.16%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff898fcd11
+            |
+            ---0xffffffff898fcd11
+               0xffffffff89934019
+               0xffffffff8992f7a9
+               0xffffffff8a7f8b46
+
+     7.16%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff89934019
+            |
+            ---0xffffffff89934019
+               0xffffffff8992f7a9
+               0xffffffff8a7f8b46
+
+     7.16%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff89911ea0
+            |
+            ---0xffffffff89911ea0
+               0xffffffff898ff452
+
+     7.16%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff8992f7a9
+            |
+            ---0xffffffff8992f7a9
+               0xffffffff8a7f8b46
+
+     7.16%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff898ff452
+            |
+            ---0xffffffff898ff452
+
+     7.16%     0.00%  baseline-7c7633  [kernel.kallsyms]          [.] 0xffffffff8a7f8b46
+            |
+            ---0xffffffff8a7f8b46
+
+
+
+# Samples: 54  of event 'cpu_core/cycles/P'
+# Event count (approx.): 181709803
+#
+# Children      Self  Command          Shared Object              Symbol                                                                             
+# ........  ........  ...............  .........................  ...................................................................................
+#
+   100.00%     0.00%  baseline-7c7633  baseline-7c7633323f3f3832  [.] _start
+            |
+            ---_start
+               __libc_start_main
+               0x7f0843827780
+               main
+               std::rt::lang_start_internal
+               std::rt::lang_start::<()>::{closure#0}
+               std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+               baseline::main
+               |          
+               |--65.23%--broken_app::algo::slow_dedup
+               |          |          
+               |           --28.50%--core::slice::sort::unstable::ipnsort::<u64, <u64 as core::cmp::PartialOrd>::lt>
+               |          
+                --34.77%--broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          |          
+                           --32.69%--broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+                                     |          
+                                      --30.61%--broken_app::algo::slow_fib
+                                                |          
+                                                 --24.48%--broken_app::algo::slow_fib
+                                                           |          
+                                                            --21.70%--broken_app::algo::slow_fib
+                                                                      |          
+                                                                       --15.47%--broken_app::algo::slow_fib
+                                                                                 |          
+                                                                                  --9.91%--broken_app::algo::slow_fib
+                                                                                            |          
+                                                                                             --6.99%--broken_app::algo::slow_fib
+                                                                                                       |          
+                                                                                                        --6.72%--broken_app::algo::slow_fib
+                                                                                                                  |          
+                                                                                                                   --2.58%--broken_app::algo::slow_fib
+
+   100.00%     0.00%  baseline-7c7633  libc.so.6                  [.] __libc_start_main
+            |
+            ---__libc_start_main
+               0x7f0843827780
+               main
+               std::rt::lang_start_internal
+               std::rt::lang_start::<()>::{closure#0}
+               std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+               baseline::main
+               |          
+               |--65.23%--broken_app::algo::slow_dedup
+               |          |          
+               |           --28.50%--core::slice::sort::unstable::ipnsort::<u64, <u64 as core::cmp::PartialOrd>::lt>
+               |          
+                --34.77%--broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          |          
+                           --32.69%--broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+                                     |          
+                                      --30.61%--broken_app::algo::slow_fib
+                                                |          
+                                                 --24.48%--broken_app::algo::slow_fib
+                                                           |          
+                                                            --21.70%--broken_app::algo::slow_fib
+                                                                      |          
+                                                                       --15.47%--broken_app::algo::slow_fib
+                                                                                 |          
+                                                                                  --9.91%--broken_app::algo::slow_fib
+                                                                                            |          
+                                                                                             --6.99%--broken_app::algo::slow_fib
+                                                                                                       |          
+                                                                                                        --6.72%--broken_app::algo::slow_fib
+                                                                                                                  |          
+                                                                                                                   --2.58%--broken_app::algo::slow_fib
+
+   100.00%     0.00%  baseline-7c7633  libc.so.6                  [.] 0x00007f0843827780
+            |
+            ---0x7f0843827780
+               main
+               std::rt::lang_start_internal
+               std::rt::lang_start::<()>::{closure#0}
+               std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+               baseline::main
+               |          
+               |--65.23%--broken_app::algo::slow_dedup
+               |          |          
+               |           --28.50%--core::slice::sort::unstable::ipnsort::<u64, <u64 as core::cmp::PartialOrd>::lt>
+               |          
+                --34.77%--broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          |          
+                           --32.69%--broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+                                     |          
+                                      --30.61%--broken_app::algo::slow_fib
+                                                |          
+                                                 --24.48%--broken_app::algo::slow_fib
+                                                           |          
+                                                            --21.70%--broken_app::algo::slow_fib
+                                                                      |          
+                                                                       --15.47%--broken_app::algo::slow_fib
+                                                                                 |          
+                                                                                  --9.91%--broken_app::algo::slow_fib
+                                                                                            |          
+                                                                                             --6.99%--broken_app::algo::slow_fib
+                                                                                                       |          
+                                                                                                        --6.72%--broken_app::algo::slow_fib
+                                                                                                                  |          
+                                                                                                                   --2.58%--broken_app::algo::slow_fib
+
+   100.00%     0.00%  baseline-7c7633  baseline-7c7633323f3f3832  [.] main
+            |
+            ---main
+               std::rt::lang_start_internal
+               std::rt::lang_start::<()>::{closure#0}
+               std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+               baseline::main
+               |          
+               |--65.23%--broken_app::algo::slow_dedup
+               |          |          
+               |           --28.50%--core::slice::sort::unstable::ipnsort::<u64, <u64 as core::cmp::PartialOrd>::lt>
+               |          
+                --34.77%--broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          |          
+                           --32.69%--broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+                                     |          
+                                      --30.61%--broken_app::algo::slow_fib
+                                                |          
+                                                 --24.48%--broken_app::algo::slow_fib
+                                                           |          
+                                                            --21.70%--broken_app::algo::slow_fib
+                                                                      |          
+                                                                       --15.47%--broken_app::algo::slow_fib
+                                                                                 |          
+                                                                                  --9.91%--broken_app::algo::slow_fib
+                                                                                            |          
+                                                                                             --6.99%--broken_app::algo::slow_fib
+                                                                                                       |          
+                                                                                                        --6.72%--broken_app::algo::slow_fib
+                                                                                                                  |          
+                                                                                                                   --2.58%--broken_app::algo::slow_fib
+
+   100.00%     0.00%  baseline-7c7633  baseline-7c7633323f3f3832  [.] std::rt::lang_start_internal
+            |
+            ---std::rt::lang_start_internal
+               std::rt::lang_start::<()>::{closure#0}
+               std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+               baseline::main
+               |          
+               |--65.23%--broken_app::algo::slow_dedup
+               |          |          
+               |           --28.50%--core::slice::sort::unstable::ipnsort::<u64, <u64 as core::cmp::PartialOrd>::lt>
+               |          
+                --34.77%--broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          |          
+                           --32.69%--broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+                                     |          
+                                      --30.61%--broken_app::algo::slow_fib
+                                                |          
+                                                 --24.48%--broken_app::algo::slow_fib
+                                                           |          
+                                                            --21.70%--broken_app::algo::slow_fib
+                                                                      |          
+                                                                       --15.47%--broken_app::algo::slow_fib
+                                                                                 |          
+                                                                                  --9.91%--broken_app::algo::slow_fib
+                                                                                            |          
+                                                                                             --6.99%--broken_app::algo::slow_fib
+                                                                                                       |          
+                                                                                                        --6.72%--broken_app::algo::slow_fib
+                                                                                                                  |          
+                                                                                                                   --2.58%--broken_app::algo::slow_fib
+
+   100.00%     0.00%  baseline-7c7633  baseline-7c7633323f3f3832  [.] std::rt::lang_start::<()>::{closure#0}
+            |
+            ---std::rt::lang_start::<()>::{closure#0}
+               std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+               baseline::main
+               |          
+               |--65.23%--broken_app::algo::slow_dedup
+               |          |          
+               |           --28.50%--core::slice::sort::unstable::ipnsort::<u64, <u64 as core::cmp::PartialOrd>::lt>
+               |          
+                --34.77%--broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          |          
+                           --32.69%--broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+                                     |          
+                                      --30.61%--broken_app::algo::slow_fib
+                                                |          
+                                                 --24.48%--broken_app::algo::slow_fib
+                                                           |          
+                                                            --21.70%--broken_app::algo::slow_fib
+                                                                      |          
+                                                                       --15.47%--broken_app::algo::slow_fib
+                                                                                 |          
+                                                                                  --9.91%--broken_app::algo::slow_fib
+                                                                                            |          
+                                                                                             --6.99%--broken_app::algo::slow_fib
+                                                                                                       |          
+                                                                                                        --6.72%--broken_app::algo::slow_fib
+                                                                                                                  |          
+                                                                                                                   --2.58%--broken_app::algo::slow_fib
+
+   100.00%     0.00%  baseline-7c7633  baseline-7c7633323f3f3832  [.] std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+            |
+            ---std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+               baseline::main
+               |          
+               |--65.23%--broken_app::algo::slow_dedup
+               |          |          
+               |           --28.50%--core::slice::sort::unstable::ipnsort::<u64, <u64 as core::cmp::PartialOrd>::lt>
+               |          
+                --34.77%--broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          |          
+                           --32.69%--broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+                                     |          
+                                      --30.61%--broken_app::algo::slow_fib
+                                                |          
+                                                 --24.48%--broken_app::algo::slow_fib
+                                                           |          
+                                                            --21.70%--broken_app::algo::slow_fib
+                                                                      |          
+                                                                       --15.47%--broken_app::algo::slow_fib
+                                                                                 |          
+                                                                                  --9.91%--broken_app::algo::slow_fib
+                                                                                            |          
+                                                                                             --6.99%--broken_app::algo::slow_fib
+                                                                                                       |          
+                                                                                                        --6.72%--broken_app::algo::slow_fib
+                                                                                                                  |          
+                                                                                                                   --2.58%--broken_app::algo::slow_fib
+
+   100.00%     0.00%  baseline-7c7633  baseline-7c7633323f3f3832  [.] baseline::main
+            |
+            ---baseline::main
+               |          
+               |--65.23%--broken_app::algo::slow_dedup
+               |          |          
+               |           --28.50%--core::slice::sort::unstable::ipnsort::<u64, <u64 as core::cmp::PartialOrd>::lt>
+               |          
+                --34.77%--broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          |          
+                           --32.69%--broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+                                     broken_app::algo::slow_fib
+                                     |          
+                                      --30.61%--broken_app::algo::slow_fib
+                                                |          
+                                                 --24.48%--broken_app::algo::slow_fib
+                                                           |          
+                                                            --21.70%--broken_app::algo::slow_fib
+                                                                      |          
+                                                                       --15.47%--broken_app::algo::slow_fib
+                                                                                 |          
+                                                                                  --9.91%--broken_app::algo::slow_fib
+                                                                                            |          
+                                                                                             --6.99%--broken_app::algo::slow_fib
+                                                                                                       |          
+                                                                                                        --6.72%--broken_app::algo::slow_fib
+                                                                                                                  |          
+                                                                                                                   --2.58%--broken_app::algo::slow_fib
+
+    65.23%    36.72%  baseline-7c7633  baseline-7c7633323f3f3832  [.] broken_app::algo::slow_dedup
+            |          
+            |--36.72%--_start
+            |          __libc_start_main
+            |          0x7f0843827780
+            |          main
+            |          std::rt::lang_start_internal
+            |          std::rt::lang_start::<()>::{closure#0}
+            |          std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+            |          baseline::main
+            |          broken_app::algo::slow_dedup
+            |          
+             --28.50%--broken_app::algo::slow_dedup
+                       core::slice::sort::unstable::ipnsort::<u64, <u64 as core::cmp::PartialOrd>::lt>
+
+    34.77%    34.77%  baseline-7c7633  baseline-7c7633323f3f3832  [.] broken_app::algo::slow_fib
+            |
+            ---_start
+               __libc_start_main
+               0x7f0843827780
+               main
+               std::rt::lang_start_internal
+               std::rt::lang_start::<()>::{closure#0}
+               std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+               baseline::main
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               broken_app::algo::slow_fib
+               |          
+                --32.69%--broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          broken_app::algo::slow_fib
+                          |          
+                           --30.61%--broken_app::algo::slow_fib
+                                     |          
+                                      --24.48%--broken_app::algo::slow_fib
+                                                |          
+                                                 --21.70%--broken_app::algo::slow_fib
+                                                           |          
+                                                            --15.47%--broken_app::algo::slow_fib
+                                                                      |          
+                                                                       --9.91%--broken_app::algo::slow_fib
+                                                                                 |          
+                                                                                  --6.99%--broken_app::algo::slow_fib
+                                                                                            |          
+                                                                                             --6.72%--broken_app::algo::slow_fib
+                                                                                                       |          
+                                                                                                        --2.58%--broken_app::algo::slow_fib
+
+    28.50%    28.50%  baseline-7c7633  baseline-7c7633323f3f3832  [.] core::slice::sort::unstable::ipnsort::<u64, <u64 as core::cmp::PartialOrd>::lt>
+            |
+            ---_start
+               __libc_start_main
+               0x7f0843827780
+               main
+               std::rt::lang_start_internal
+               std::rt::lang_start::<()>::{closure#0}
+               std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+               baseline::main
+               broken_app::algo::slow_dedup
+               core::slice::sort::unstable::ipnsort::<u64, <u64 as core::cmp::PartialOrd>::lt>
+
+
+
+#
+# (Tip: To show assembler sample context control flow use perf record -b / perf report --samples 10 and then browse context)
+#

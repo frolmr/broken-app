@@ -1,0 +1,416 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 3  of event 'cpu_atom/cycles/P'
+# Event count (approx.): 1606488
+#
+# Children      Self  Command  Shared Object         Symbol                            
+# ........  ........  .......  ....................  ..................................
+#
+    68.85%     0.00%  demo     ld-linux-x86-64.so.2  [.] 0x00007fa53366f867
+            |
+            ---0x7fa53366f867
+               0x7fa533670ae0
+               |          
+               |--40.87%--0x7fa53366f2df
+               |          0x7fa533672a90
+               |          0x7fa5336613a0
+               |          0x7fa53365e587
+               |          
+                --27.98%--0x7fa53366f284
+                          0x7fa5336641e6
+                          0x7fa5336662b4
+                          0x7fa5336657fb
+                          0x7fa5336755ee
+                          entry_SYSCALL_64_after_hwframe
+                          do_syscall_64
+                          __do_sys_newfstatat
+                          vfs_fstatat
+                          vfs_statx
+                          filename_lookup
+                          path_lookupat
+                          path_init
+                          nd_jump_root
+                          set_root
+
+    68.85%     0.00%  demo     ld-linux-x86-64.so.2  [.] 0x00007fa533670ae0
+            |
+            ---0x7fa533670ae0
+               |          
+               |--40.87%--0x7fa53366f2df
+               |          0x7fa533672a90
+               |          0x7fa5336613a0
+               |          0x7fa53365e587
+               |          
+                --27.98%--0x7fa53366f284
+                          0x7fa5336641e6
+                          0x7fa5336662b4
+                          0x7fa5336657fb
+                          0x7fa5336755ee
+                          entry_SYSCALL_64_after_hwframe
+                          do_syscall_64
+                          __do_sys_newfstatat
+                          vfs_fstatat
+                          vfs_statx
+                          filename_lookup
+                          path_lookupat
+                          path_init
+                          nd_jump_root
+                          set_root
+
+    59.13%     0.00%  demo     [kernel.kallsyms]     [.] entry_SYSCALL_64_after_hwframe
+            |
+            ---entry_SYSCALL_64_after_hwframe
+               do_syscall_64
+               |          
+               |--31.15%--__x64_sys_execve
+               |          do_execveat_common.isra.0
+               |          bprm_execve
+               |          load_elf_binary
+               |          setup_new_exec
+               |          __mmput
+               |          exit_mmap
+               |          tlb_finish_mmu
+               |          tlb_flush_mmu_tlbonly
+               |          flush_tlb_mm_range
+               |          smp_call_function_many_cond
+               |          
+                --27.98%--__do_sys_newfstatat
+                          vfs_fstatat
+                          vfs_statx
+                          filename_lookup
+                          path_lookupat
+                          path_init
+                          nd_jump_root
+                          set_root
+
+    59.13%     0.00%  demo     [kernel.kallsyms]     [.] do_syscall_64
+            |
+            ---do_syscall_64
+               |          
+               |--31.15%--__x64_sys_execve
+               |          do_execveat_common.isra.0
+               |          bprm_execve
+               |          load_elf_binary
+               |          setup_new_exec
+               |          __mmput
+               |          exit_mmap
+               |          tlb_finish_mmu
+               |          tlb_flush_mmu_tlbonly
+               |          flush_tlb_mm_range
+               |          smp_call_function_many_cond
+               |          
+                --27.98%--__do_sys_newfstatat
+                          vfs_fstatat
+                          vfs_statx
+                          filename_lookup
+                          path_lookupat
+                          path_init
+                          nd_jump_root
+                          set_root
+
+    40.87%    40.87%  demo     ld-linux-x86-64.so.2  [.] 0x0000000000010587
+            |
+            ---0x7fa53366f867
+               0x7fa533670ae0
+               0x7fa53366f2df
+               0x7fa533672a90
+               0x7fa5336613a0
+               0x7fa53365e587
+
+    40.87%     0.00%  demo     ld-linux-x86-64.so.2  [.] 0x00007fa53366f2df
+            |
+            ---0x7fa53366f2df
+               0x7fa533672a90
+               0x7fa5336613a0
+               0x7fa53365e587
+
+    40.87%     0.00%  demo     ld-linux-x86-64.so.2  [.] 0x00007fa533672a90
+            |
+            ---0x7fa533672a90
+               0x7fa5336613a0
+               0x7fa53365e587
+
+    40.87%     0.00%  demo     ld-linux-x86-64.so.2  [.] 0x00007fa5336613a0
+            |
+            ---0x7fa5336613a0
+               0x7fa53365e587
+
+    40.87%     0.00%  demo     ld-linux-x86-64.so.2  [.] 0x00007fa53365e587
+            |
+            ---0x7fa53365e587
+
+    31.15%    31.15%  demo     [kernel.kallsyms]     [k] smp_call_function_many_cond
+            |
+            ---entry_SYSCALL_64_after_hwframe
+               do_syscall_64
+               __x64_sys_execve
+               do_execveat_common.isra.0
+               bprm_execve
+               load_elf_binary
+               setup_new_exec
+               __mmput
+               exit_mmap
+               tlb_finish_mmu
+               tlb_flush_mmu_tlbonly
+               flush_tlb_mm_range
+               smp_call_function_many_cond
+
+    31.15%     0.00%  demo     [kernel.kallsyms]     [.] __x64_sys_execve
+            |
+            ---__x64_sys_execve
+               do_execveat_common.isra.0
+               bprm_execve
+               load_elf_binary
+               setup_new_exec
+               __mmput
+               exit_mmap
+               tlb_finish_mmu
+               tlb_flush_mmu_tlbonly
+               flush_tlb_mm_range
+               smp_call_function_many_cond
+
+    31.15%     0.00%  demo     [kernel.kallsyms]     [.] do_execveat_common.isra.0
+            |
+            ---do_execveat_common.isra.0
+               bprm_execve
+               load_elf_binary
+               setup_new_exec
+               __mmput
+               exit_mmap
+               tlb_finish_mmu
+               tlb_flush_mmu_tlbonly
+               flush_tlb_mm_range
+               smp_call_function_many_cond
+
+    31.15%     0.00%  demo     [kernel.kallsyms]     [.] bprm_execve
+            |
+            ---bprm_execve
+               load_elf_binary
+               setup_new_exec
+               __mmput
+               exit_mmap
+               tlb_finish_mmu
+               tlb_flush_mmu_tlbonly
+               flush_tlb_mm_range
+               smp_call_function_many_cond
+
+    31.15%     0.00%  demo     [kernel.kallsyms]     [.] load_elf_binary
+            |
+            ---load_elf_binary
+               setup_new_exec
+               __mmput
+               exit_mmap
+               tlb_finish_mmu
+               tlb_flush_mmu_tlbonly
+               flush_tlb_mm_range
+               smp_call_function_many_cond
+
+    31.15%     0.00%  demo     [kernel.kallsyms]     [.] setup_new_exec
+            |
+            ---setup_new_exec
+               __mmput
+               exit_mmap
+               tlb_finish_mmu
+               tlb_flush_mmu_tlbonly
+               flush_tlb_mm_range
+               smp_call_function_many_cond
+
+    31.15%     0.00%  demo     [kernel.kallsyms]     [.] __mmput
+            |
+            ---__mmput
+               exit_mmap
+               tlb_finish_mmu
+               tlb_flush_mmu_tlbonly
+               flush_tlb_mm_range
+               smp_call_function_many_cond
+
+    31.15%     0.00%  demo     [kernel.kallsyms]     [.] exit_mmap
+            |
+            ---exit_mmap
+               tlb_finish_mmu
+               tlb_flush_mmu_tlbonly
+               flush_tlb_mm_range
+               smp_call_function_many_cond
+
+    31.15%     0.00%  demo     [kernel.kallsyms]     [.] tlb_finish_mmu
+            |
+            ---tlb_finish_mmu
+               tlb_flush_mmu_tlbonly
+               flush_tlb_mm_range
+               smp_call_function_many_cond
+
+    31.15%     0.00%  demo     [kernel.kallsyms]     [.] tlb_flush_mmu_tlbonly
+            |
+            ---tlb_flush_mmu_tlbonly
+               flush_tlb_mm_range
+               smp_call_function_many_cond
+
+    31.15%     0.00%  demo     [kernel.kallsyms]     [.] flush_tlb_mm_range
+            |
+            ---flush_tlb_mm_range
+               smp_call_function_many_cond
+
+    27.98%    27.98%  demo     [kernel.kallsyms]     [k] set_root
+            |
+            ---0x7fa53366f867
+               0x7fa533670ae0
+               0x7fa53366f284
+               0x7fa5336641e6
+               0x7fa5336662b4
+               0x7fa5336657fb
+               0x7fa5336755ee
+               entry_SYSCALL_64_after_hwframe
+               do_syscall_64
+               __do_sys_newfstatat
+               vfs_fstatat
+               vfs_statx
+               filename_lookup
+               path_lookupat
+               path_init
+               nd_jump_root
+               set_root
+
+    27.98%     0.00%  demo     ld-linux-x86-64.so.2  [.] 0x00007fa53366f284
+            |
+            ---0x7fa53366f284
+               0x7fa5336641e6
+               0x7fa5336662b4
+               0x7fa5336657fb
+               0x7fa5336755ee
+               entry_SYSCALL_64_after_hwframe
+               do_syscall_64
+               __do_sys_newfstatat
+               vfs_fstatat
+               vfs_statx
+               filename_lookup
+               path_lookupat
+               path_init
+               nd_jump_root
+               set_root
+
+    27.98%     0.00%  demo     ld-linux-x86-64.so.2  [.] 0x00007fa5336641e6
+            |
+            ---0x7fa5336641e6
+               0x7fa5336662b4
+               0x7fa5336657fb
+               0x7fa5336755ee
+               entry_SYSCALL_64_after_hwframe
+               do_syscall_64
+               __do_sys_newfstatat
+               vfs_fstatat
+               vfs_statx
+               filename_lookup
+               path_lookupat
+               path_init
+               nd_jump_root
+               set_root
+
+    27.98%     0.00%  demo     ld-linux-x86-64.so.2  [.] 0x00007fa5336662b4
+            |
+            ---0x7fa5336662b4
+               0x7fa5336657fb
+               0x7fa5336755ee
+               entry_SYSCALL_64_after_hwframe
+               do_syscall_64
+               __do_sys_newfstatat
+               vfs_fstatat
+               vfs_statx
+               filename_lookup
+               path_lookupat
+               path_init
+               nd_jump_root
+               set_root
+
+    27.98%     0.00%  demo     ld-linux-x86-64.so.2  [.] 0x00007fa5336657fb
+            |
+            ---0x7fa5336657fb
+               0x7fa5336755ee
+               entry_SYSCALL_64_after_hwframe
+               do_syscall_64
+               __do_sys_newfstatat
+               vfs_fstatat
+               vfs_statx
+               filename_lookup
+               path_lookupat
+               path_init
+               nd_jump_root
+               set_root
+
+    27.98%     0.00%  demo     ld-linux-x86-64.so.2  [.] 0x00007fa5336755ee
+            |
+            ---0x7fa5336755ee
+               entry_SYSCALL_64_after_hwframe
+               do_syscall_64
+               __do_sys_newfstatat
+               vfs_fstatat
+               vfs_statx
+               filename_lookup
+               path_lookupat
+               path_init
+               nd_jump_root
+               set_root
+
+    27.98%     0.00%  demo     [kernel.kallsyms]     [.] __do_sys_newfstatat
+            |
+            ---__do_sys_newfstatat
+               vfs_fstatat
+               vfs_statx
+               filename_lookup
+               path_lookupat
+               path_init
+               nd_jump_root
+               set_root
+
+    27.98%     0.00%  demo     [kernel.kallsyms]     [.] vfs_fstatat
+            |
+            ---vfs_fstatat
+               vfs_statx
+               filename_lookup
+               path_lookupat
+               path_init
+               nd_jump_root
+               set_root
+
+    27.98%     0.00%  demo     [kernel.kallsyms]     [.] vfs_statx
+            |
+            ---vfs_statx
+               filename_lookup
+               path_lookupat
+               path_init
+               nd_jump_root
+               set_root
+
+    27.98%     0.00%  demo     [kernel.kallsyms]     [.] filename_lookup
+            |
+            ---filename_lookup
+               path_lookupat
+               path_init
+               nd_jump_root
+               set_root
+
+    27.98%     0.00%  demo     [kernel.kallsyms]     [.] path_lookupat
+            |
+            ---path_lookupat
+               path_init
+               nd_jump_root
+               set_root
+
+    27.98%     0.00%  demo     [kernel.kallsyms]     [.] path_init
+            |
+            ---path_init
+               nd_jump_root
+               set_root
+
+    27.98%     0.00%  demo     [kernel.kallsyms]     [.] nd_jump_root
+            |
+            ---nd_jump_root
+               set_root
+
+
+
+#
+# (Tip: To measure approximate function latency with Processor Trace use perf record -e intel_pt// ... ; perf script --call-ret-trace)
+#

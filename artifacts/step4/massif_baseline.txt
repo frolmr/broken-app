@@ -1,0 +1,251 @@
+--------------------------------------------------------------------------------
+Command:            target/release/deps/baseline-7c7633323f3f3832
+Massif arguments:   --pages-as-heap=no --massif-out-file=artifacts/step4/massif_baseline.out
+ms_print arguments: artifacts/step4/massif_baseline.out
+--------------------------------------------------------------------------------
+
+
+    KB
+143.7^                  ::::::#                 ::::::                  ::::: 
+     |                  :     #                 :                       :     
+     |                  :     #                 :                       :     
+     |                  :     #                 :                       :     
+     |                  :     #                 :                       :     
+     |         ::::::::::     #        ::::::::::              ::::::::::     
+     |         :        :     #        :        :              :        :     
+     |       :::        :     #      :::        :            :::        :     
+     |       : :        :     #      @ :        :            : :        :     
+     |:::::::@ :        :     #::::::@ :        :     :::::::@ :        :    :
+     |:      @ :        :     #      @ :        :     :      @ :        :    :
+     |:      @ :        :     #      @ :        :     :      @ :        :    :
+     |:      @ :        :     #      @ :        :     :      @ :        :    :
+     |:      @ :        :     #      @ :        :     :      @ :        :    :
+     |:      @ :        :     #      @ :        :     :      @ :        :    :
+     |:      @ :        :     #      @ :        :     :      @ :        :    :
+     |:      @ :        :     #      @ :        :     :      @ :        :    :
+     |:      @ :        :     #      @ :        :     :      @ :        :    :
+     |:      @ :        :     #      @ :        :     :      @ :        :    :
+     |:      @ :        :     #      @ :        :     :      @ :        :    :
+   0 +----------------------------------------------------------------------->Mi
+     0                                                                   863.4
+
+Number of snapshots: 61
+ Detailed snapshots: [5, 15, 25, 31 (peak), 41, 51]
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  0              0                0                0             0            0
+  1        278,793              488              472            16            0
+  2        279,339              624              592            32            0
+  3        279,501            1,656            1,616            40            0
+  4        279,750            1,768            1,736            32            0
+  5        379,483            1,768            1,736            32            0
+98.19% (1,736B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->57.92% (1,024B) 0x498D277: _IO_file_doallocate (filedoalloc.c:91)
+| ->57.92% (1,024B) 0x499D9A5: _IO_doallocbuf (genops.c:373)
+|   ->57.92% (1,024B) 0x499D9A5: _IO_doallocbuf (genops.c:368)
+|     ->57.92% (1,024B) 0x499B3EE: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:538)
+|       ->57.92% (1,024B) 0x498EF64: getdelim (iogetdelim.c:81)
+|         ->57.92% (1,024B) 0x49A5B49: pthread_getattr_np@@GLIBC_2.32 (pthread_getattr_np.c:122)
+|           ->57.92% (1,024B) 0x4039E4D: std::rt::lang_start_internal (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|             ->57.92% (1,024B) 0x40160B3: main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|               
+->26.70% (472B) 0x498DEEF: __fopen_internal (iofopen.c:65)
+| ->26.70% (472B) 0x49A59F7: pthread_getattr_np@@GLIBC_2.32 (pthread_getattr_np.c:85)
+|   ->26.70% (472B) 0x4039E4D: std::rt::lang_start_internal (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|     ->26.70% (472B) 0x40160B3: main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|       
+->13.57% (240B) 0x498EDFA: getdelim (iogetdelim.c:111)
+| ->13.57% (240B) 0x49A5B49: pthread_getattr_np@@GLIBC_2.32 (pthread_getattr_np.c:122)
+|   ->13.57% (240B) 0x4039E4D: std::rt::lang_start_internal (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|     ->13.57% (240B) 0x40160B3: main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|       
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  6        379,483            1,520            1,496            24            0
+  7        379,713              488              472            16            0
+  8        379,950                0                0             0            0
+  9        380,003               40               32             8            0
+ 10        380,129              208              184            24            0
+ 11        380,184              248              216            32            0
+ 12        380,248              208              184            24            0
+ 13        380,330              168              152            16            0
+ 14        380,359                0                0             0            0
+ 15        380,811               24                4            20            0
+16.67% (4B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->16.67% (4B) 0x403C6A7: std::sys::pal::unix::stack_overflow::thread_info::set_current_info (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+| ->16.67% (4B) 0x4039F78: std::rt::lang_start_internal (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|   ->16.67% (4B) 0x40160B3: main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|     
+->00.00% (0B) in 7+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 16        380,905              576              548            28            0
+ 17        381,264           80,584           80,548            36            0
+ 18        400,315           81,616           81,572            44            0
+ 19     89,351,581           81,656           81,604            52            0
+ 20     89,351,990           81,688           81,636            52            0
+ 21     89,352,693           81,752           81,700            52            0
+ 22     89,354,832           81,880           81,828            52            0
+ 23     89,362,237           82,136           82,084            52            0
+ 24     89,389,904           82,648           82,596            52            0
+ 25     89,497,331           83,672           83,620            52            0
+99.94% (83,620B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->95.61% (80,000B) 0x4015C1B: baseline::main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+| ->95.61% (80,000B) 0x4015BC5: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|   ->95.61% (80,000B) 0x4015BDB: std::rt::lang_start::<()>::{closure
+|     ->95.61% (80,000B) 0x403A038: std::rt::lang_start_internal (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|       ->95.61% (80,000B) 0x40160B3: main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|         
+->02.45% (2,048B) 0x4017091: <alloc::raw_vec::RawVecInner>::finish_grow (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+| ->02.45% (2,048B) 0x4016FFE: <alloc::raw_vec::RawVec<u64>>::grow_one (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|   ->02.45% (2,048B) 0x4016E71: broken_app::algo::slow_dedup (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|     ->02.45% (2,048B) 0x4015D62: baseline::main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|       ->02.45% (2,048B) 0x4015BC5: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|         ->02.45% (2,048B) 0x4015BDB: std::rt::lang_start::<()>::{closure
+|           ->02.45% (2,048B) 0x403A038: std::rt::lang_start_internal (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|             ->02.45% (2,048B) 0x40160B3: main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|               
+->01.22% (1,024B) 0x402731D: <std::sync::once::Once>::call_once_force::<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::initialize<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::get_or_init<std::io::stdio::stdout::{closure
+| ->01.22% (1,024B) 0x402ABB8: <std::sys::sync::once::futex::Once>::call (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|   ->01.22% (1,024B) 0x401712C: <std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::initialize::<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::get_or_init<std::io::stdio::stdout::{closure
+|     ->01.22% (1,024B) 0x403AF2C: std::io::stdio::_print (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|       ->01.22% (1,024B) 0x4015CD3: baseline::main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|         ->01.22% (1,024B) 0x4015BC5: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|           ->01.22% (1,024B) 0x4015BDB: std::rt::lang_start::<()>::{closure
+|             ->01.22% (1,024B) 0x403A038: std::rt::lang_start_internal (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|               ->01.22% (1,024B) 0x40160B3: main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|                 
+->00.65% (548B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 26     89,920,950           85,720           85,668            52            0
+ 27     91,603,641           89,816           89,764            52            0
+ 28     98,311,228           98,008           97,956            52            0
+ 29    125,095,615          114,392          114,340            52            0
+ 30    232,141,634          147,160          147,108            52            0
+ 31    302,050,597          147,160          147,108            52            0
+99.96% (147,108B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->54.36% (80,000B) 0x4015C1B: baseline::main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+| ->54.36% (80,000B) 0x4015BC5: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|   ->54.36% (80,000B) 0x4015BDB: std::rt::lang_start::<()>::{closure
+|     ->54.36% (80,000B) 0x403A038: std::rt::lang_start_internal (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|       ->54.36% (80,000B) 0x40160B3: main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|         
+->44.53% (65,536B) 0x4017091: <alloc::raw_vec::RawVecInner>::finish_grow (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+| ->44.53% (65,536B) 0x4016FFE: <alloc::raw_vec::RawVec<u64>>::grow_one (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|   ->44.53% (65,536B) 0x4016E71: broken_app::algo::slow_dedup (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|     ->44.53% (65,536B) 0x4015D62: baseline::main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|       ->44.53% (65,536B) 0x4015BC5: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|         ->44.53% (65,536B) 0x4015BDB: std::rt::lang_start::<()>::{closure
+|           ->44.53% (65,536B) 0x403A038: std::rt::lang_start_internal (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|             ->44.53% (65,536B) 0x40160B3: main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|               
+->01.07% (1,572B) in 11 places, all below massif's threshold (1.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 32    302,050,597           81,616           81,572            44            0
+ 33    391,004,391           81,656           81,604            52            0
+ 34    391,004,800           81,688           81,636            52            0
+ 35    391,005,503           81,752           81,700            52            0
+ 36    391,007,642           81,880           81,828            52            0
+ 37    391,015,047           82,136           82,084            52            0
+ 38    391,042,714           82,648           82,596            52            0
+ 39    391,150,141           83,672           83,620            52            0
+ 40    391,573,760           85,720           85,668            52            0
+ 41    393,256,451           89,816           89,764            52            0
+99.94% (89,764B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->89.07% (80,000B) 0x4015C1B: baseline::main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+| ->89.07% (80,000B) 0x4015BC5: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|   ->89.07% (80,000B) 0x4015BDB: std::rt::lang_start::<()>::{closure
+|     ->89.07% (80,000B) 0x403A038: std::rt::lang_start_internal (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|       ->89.07% (80,000B) 0x40160B3: main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|         
+->09.12% (8,192B) 0x4017091: <alloc::raw_vec::RawVecInner>::finish_grow (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+| ->09.12% (8,192B) 0x4016FFE: <alloc::raw_vec::RawVec<u64>>::grow_one (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|   ->09.12% (8,192B) 0x4016E71: broken_app::algo::slow_dedup (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|     ->09.12% (8,192B) 0x4015E91: baseline::main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|     | ->09.12% (8,192B) 0x4015BC5: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|     |   ->09.12% (8,192B) 0x4015BDB: std::rt::lang_start::<()>::{closure
+|     |     ->09.12% (8,192B) 0x403A038: std::rt::lang_start_internal (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|     |       ->09.12% (8,192B) 0x40160B3: main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->01.14% (1,024B) 0x402731D: <std::sync::once::Once>::call_once_force::<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::initialize<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::get_or_init<std::io::stdio::stdout::{closure
+| ->01.14% (1,024B) 0x402ABB8: <std::sys::sync::once::futex::Once>::call (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|   ->01.14% (1,024B) 0x401712C: <std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::initialize::<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::get_or_init<std::io::stdio::stdout::{closure
+|     ->01.14% (1,024B) 0x403AF2C: std::io::stdio::_print (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|       ->01.14% (1,024B) 0x4015CD3: baseline::main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|         ->01.14% (1,024B) 0x4015BC5: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|           ->01.14% (1,024B) 0x4015BDB: std::rt::lang_start::<()>::{closure
+|             ->01.14% (1,024B) 0x403A038: std::rt::lang_start_internal (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|               ->01.14% (1,024B) 0x40160B3: main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|                 
+->00.61% (548B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 42    399,964,038           98,008           97,956            52            0
+ 43    426,748,425          114,392          114,340            52            0
+ 44    533,794,444          147,160          147,108            52            0
+ 45    603,703,407           81,616           81,572            44            0
+ 46    692,657,201           81,656           81,604            52            0
+ 47    692,657,610           81,688           81,636            52            0
+ 48    692,658,313           81,752           81,700            52            0
+ 49    692,660,452           81,880           81,828            52            0
+ 50    692,667,857           82,136           82,084            52            0
+ 51    692,695,524           82,648           82,596            52            0
+99.94% (82,596B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->96.80% (80,000B) 0x4015C1B: baseline::main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+| ->96.80% (80,000B) 0x4015BC5: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|   ->96.80% (80,000B) 0x4015BDB: std::rt::lang_start::<()>::{closure
+|     ->96.80% (80,000B) 0x403A038: std::rt::lang_start_internal (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|       ->96.80% (80,000B) 0x40160B3: main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|         
+->01.24% (1,024B) 0x4017091: <alloc::raw_vec::RawVecInner>::finish_grow (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+| ->01.24% (1,024B) 0x4016FFE: <alloc::raw_vec::RawVec<u64>>::grow_one (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|   ->01.24% (1,024B) 0x4016E71: broken_app::algo::slow_dedup (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|     ->01.24% (1,024B) 0x4015FC0: baseline::main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|     | ->01.24% (1,024B) 0x4015BC5: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|     |   ->01.24% (1,024B) 0x4015BDB: std::rt::lang_start::<()>::{closure
+|     |     ->01.24% (1,024B) 0x403A038: std::rt::lang_start_internal (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|     |       ->01.24% (1,024B) 0x40160B3: main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->01.24% (1,024B) 0x402731D: <std::sync::once::Once>::call_once_force::<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::initialize<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::get_or_init<std::io::stdio::stdout::{closure
+| ->01.24% (1,024B) 0x402ABB8: <std::sys::sync::once::futex::Once>::call (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|   ->01.24% (1,024B) 0x401712C: <std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::initialize::<<std::sync::once_lock::OnceLock<std::sync::reentrant_lock::ReentrantLock<core::cell::RefCell<alloc::io::buffered::linewriter::LineWriter<std::io::stdio::StdoutRaw>>>>>::get_or_init<std::io::stdio::stdout::{closure
+|     ->01.24% (1,024B) 0x403AF2C: std::io::stdio::_print (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|       ->01.24% (1,024B) 0x4015CD3: baseline::main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|         ->01.24% (1,024B) 0x4015BC5: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|           ->01.24% (1,024B) 0x4015BDB: std::rt::lang_start::<()>::{closure
+|             ->01.24% (1,024B) 0x403A038: std::rt::lang_start_internal (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|               ->01.24% (1,024B) 0x40160B3: main (in /home/frol/develop/rust/yp/broken-app/target/release/deps/baseline-7c7633323f3f3832)
+|                 
+->00.66% (548B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 52    692,802,951           83,672           83,620            52            0
+ 53    693,226,570           85,720           85,668            52            0
+ 54    694,909,261           89,816           89,764            52            0
+ 55    701,616,848           98,008           97,956            52            0
+ 56    728,401,235          114,392          114,340            52            0
+ 57    835,447,254          147,160          147,108            52            0
+ 58    905,356,217           81,616           81,572            44            0
+ 59    905,358,652            1,608            1,572            36            0
+ 60    905,358,836              576              548            28            0
