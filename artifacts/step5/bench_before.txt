@@ -1,0 +1,59 @@
+Benchmarking sum_even/100k_elements
+Benchmarking sum_even/100k_elements: Warming up for 1.0000 s
+Benchmarking sum_even/100k_elements: Collecting 30 samples in estimated 2.0102 s (74k iterations)
+Benchmarking sum_even/100k_elements: Analyzing
+sum_even/100k_elements  time:   [26.847 µs 27.001 µs 27.266 µs]
+                        thrpt:  [3.6676 Gelem/s 3.7036 Gelem/s 3.7249 Gelem/s]
+Found 2 outliers among 30 measurements (6.67%)
+  1 (3.33%) high mild
+  1 (3.33%) high severe
+
+Benchmarking leak_buffer/1MiB_input
+Benchmarking leak_buffer/1MiB_input: Warming up for 1.0000 s
+Benchmarking leak_buffer/1MiB_input: Collecting 30 samples in estimated 2.0917 s (4650 iterations)
+Benchmarking leak_buffer/1MiB_input: Analyzing
+leak_buffer/1MiB_input  time:   [446.89 µs 447.11 µs 447.41 µs]
+                        thrpt:  [2.1827 GiB/s 2.1841 GiB/s 2.1852 GiB/s]
+Found 1 outliers among 30 measurements (3.33%)
+  1 (3.33%) high severe
+
+Benchmarking normalize/large_unicode_text
+Benchmarking normalize/large_unicode_text: Warming up for 1.0000 s
+Benchmarking normalize/large_unicode_text: Collecting 30 samples in estimated 2.1499 s (4185 iterations)
+Benchmarking normalize/large_unicode_text: Analyzing
+normalize/large_unicode_text
+                        time:   [482.08 µs 490.25 µs 502.73 µs]
+                        thrpt:  [217.56 MiB/s 223.10 MiB/s 226.88 MiB/s]
+Found 3 outliers among 30 measurements (10.00%)
+  3 (10.00%) high severe
+
+Benchmarking average_positive/100k_elements
+Benchmarking average_positive/100k_elements: Warming up for 1.0000 s
+Benchmarking average_positive/100k_elements: Collecting 30 samples in estimated 2.0115 s (49k iterations)
+Benchmarking average_positive/100k_elements: Analyzing
+average_positive/100k_elements
+                        time:   [40.008 µs 40.149 µs 40.461 µs]
+                        thrpt:  [2.4715 Gelem/s 2.4907 Gelem/s 2.4995 Gelem/s]
+Found 3 outliers among 30 measurements (10.00%)
+  1 (3.33%) high mild
+  2 (6.67%) high severe
+
+Benchmarking slow_fib/n32
+Benchmarking slow_fib/n32: Warming up for 1.0000 s
+
+Warning: Unable to complete 30 samples in 2.0s. You may wish to increase target time to 2.9s, enable flat sampling, or reduce sample count to 10.
+Benchmarking slow_fib/n32: Collecting 30 samples in estimated 2.8781 s (465 iterations)
+Benchmarking slow_fib/n32: Analyzing
+slow_fib/n32            time:   [6.1835 ms 6.2111 ms 6.2505 ms]
+Found 1 outliers among 30 measurements (3.33%)
+  1 (3.33%) high severe
+
+Benchmarking slow_dedup/10k_input
+Benchmarking slow_dedup/10k_input: Warming up for 1.0000 s
+Benchmarking slow_dedup/10k_input: Collecting 30 samples in estimated 2.1211 s (210 iterations)
+Benchmarking slow_dedup/10k_input: Analyzing
+slow_dedup/10k_input    time:   [10.104 ms 10.120 ms 10.141 ms]
+                        thrpt:  [986.06 Kelem/s 988.14 Kelem/s 989.74 Kelem/s]
+Found 1 outliers among 30 measurements (3.33%)
+  1 (3.33%) high severe
+
