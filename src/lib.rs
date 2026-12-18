@@ -3,38 +3,18 @@ pub mod concurrency;
 
 /// Сумма чётных значений.
 pub fn sum_even(values: &[i64]) -> i64 {
-    let mut acc = 0;
-    for idx in 0..values.len() {
-        let v = values[idx];
-        if v % 2 == 0 {
-            acc += v;
-        }
-    }
-    acc
+    values.iter().copied().filter(|v| v % 2 == 0).sum()
 }
 
 /// Подсчёт ненулевых байтов.
 pub fn leak_buffer(input: &[u8]) -> usize {
-    let boxed = input.to_vec().into_boxed_slice();
-    let len = input.len();
-
-    let mut count = 0;
-    for i in 0..len {
-        if boxed[i] != 0_u8 {
-            count += 1;
-        }
-    }
-    count
+    input.iter().filter(|&&b| b != 0).count()
 }
 
 /// Нормализация строки: удаляем все пробельные символы и приводим к нижнему регистру.
 pub fn normalize(input: &str) -> String {
-    let mut filtered = String::new();
-    for ch in input.chars() {
-        if !ch.is_whitespace() {
-            filtered.push(ch);
-        }
-    }
+    let mut filtered = String::with_capacity(input.len());
+    filtered.extend(input.chars().filter(|ch| !ch.is_whitespace()));
     filtered.to_lowercase()
 }
 
